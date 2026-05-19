@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навчальний Профіль Студента | Олександр Сочка</title>
+    <meta name="description" content="Інтерактивний персональний вебзастосунок навчального профілю студента КН-33 Сочки Олександра з можливістю управління предметами, оцінками та збереженням у localStorage.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1>EduProfile</h1>
+                    <p class="subtitle">Персональний навчальний вебзастосунок</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Змінити тему оформлення">
+                    <span class="icon-wrapper">
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                    </span>
+                    <span class="theme-text">Темна тема</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: Profile & Academic Stats -->
+            <section class="dashboard-col profile-col">
+                <!-- Profile Card -->
+                <div class="card profile-card" id="profile-card-element">
+                    <div class="profile-avatar-container">
+                        <img src="avatar.png" alt="Фото студента" id="profile-img" class="profile-avatar">
+                        <label for="avatar-upload" class="avatar-upload-btn" title="Оновити фото">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <!-- View Mode -->
+                    <div id="profile-view-mode" class="profile-info">
+                        <h2 id="view-name" class="student-name">Олександр Сочка</h2>
+                        <div class="student-meta">
+                            <span class="badge badge-primary" id="view-group"><i class="fa-solid fa-users"></i> Група КН-33</span>
+                            <span class="badge badge-secondary" id="view-course"><i class="fa-solid fa-calendar-days"></i> 3 курс</span>
+                        </div>
+                        <p id="view-bio" class="student-bio">
+                            Захоплююся фронтенд-розробкою, вебдизайном та створенням сучасних інтерактивних інтерфейсів. Прагну створювати сайти, які поєднують у собі високу функціональність та вишуканий дизайн.
+                        </p>
+                        <button id="edit-profile-btn" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-pen-to-square"></i> Редагувати профіль
+                        </button>
+                    </div>
+
+                    <!-- Edit Mode -->
+                    <form id="profile-edit-mode" class="profile-edit-form hidden">
+                        <div class="form-group">
+                            <label for="edit-name">ПІБ Студента</label>
+                            <input type="text" id="edit-name" class="form-control" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-group">Група</label>
+                                <input type="text" id="edit-group" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-course">Курс</label>
+                                <select id="edit-course" class="form-control">
+                                    <option value="1 курс">1 курс</option>
+                                    <option value="2 курс">2 курс</option>
+                                    <option value="3 курс">3 курс</option>
+                                    <option value="4 курс">4 курс</option>
+                                    <option value="Магістратура">Магістратура</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-bio">Короткий опис</label>
+                            <textarea id="edit-bio" class="form-control" rows="4"></textarea>
+                        </div>
+                        <div class="edit-actions">
+                            <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-check"></i> Зберегти</button>
+                            <button type="button" id="cancel-profile-btn" class="btn btn-ghost btn-sm">Скасувати</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Academic Statistics Card -->
+                <div class="card stats-card">
+                    <h3><i class="fa-solid fa-chart-line"></i> Успішність</h3>
+                    <div class="stats-container">
+                        <div class="stats-radial">
+                            <svg class="radial-progress" viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="progress" id="gpa-progress-bar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <div class="radial-center">
+                                <span class="gpa-value" id="gpa-text">0.0</span>
+                                <span class="gpa-label">Сер. бал</span>
+                            </div>
+                        </div>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <div class="stat-icon icon-subjects"><i class="fa-solid fa-book-bookmark"></i></div>
+                                <div class="stat-details">
+                                    <span class="stat-num" id="stat-subjects-count">0</span>
+                                    <span class="stat-label">Улюблені предмети</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon icon-grades"><i class="fa-solid fa-star"></i></div>
+                                <div class="stat-details">
+                                    <span class="stat-num" id="stat-grades-count">0</span>
+                                    <span class="stat-label">Оцінені дисципліни</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gpa-rating-box">
+                        <span class="gpa-status-badge" id="gpa-status-badge">Рейтинг: Немає оцінок</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: Favorite Subjects & Skills -->
+            <section class="dashboard-col subjects-col">
+                <div class="card subjects-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-heart"></i> Улюблені предмети та навички</h3>
+                        <div class="card-header-badge" id="subjects-badge-count">0</div>
+                    </div>
+
+                    <!-- Add Subject Form -->
+                    <form id="add-subject-form" class="add-item-form">
+                        <div class="form-inputs-inline">
+                            <div class="form-group flex-2">
+                                <input type="text" id="subject-name-input" class="form-control" placeholder="Назва предмета або навички..." required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <select id="subject-category-select" class="form-control" required>
+                                    <option value="" disabled selected>Категорія</option>
+                                    <option value="Програмування">💻 Програмування</option>
+                                    <option value="Вебдизайн">🎨 Вебдизайн</option>
+                                    <option value="Бази даних">💾 Бази даних</option>
+                                    <option value="М'які навички">🤝 М'які навички</option>
+                                    <option value="Інше">📚 Інше</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <select id="subject-level-select" class="form-control" required>
+                                    <option value="" disabled selected>Рівень</option>
+                                    <option value="Початківець">Початківець</option>
+                                    <option value="Середній">Середній</option>
+                                    <option value="Професіонал">Професіонал</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-icon-only" title="Додати предмет">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Filter and Sort Controls -->
+                    <div class="list-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="search-subject-input" class="form-control search-input" placeholder="Пошук предметів...">
+                            <button id="clear-search-btn" class="clear-search-btn hidden"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="sort-actions">
+                            <button id="sort-asc-btn" class="btn btn-outline btn-sm btn-icon" title="Сортувати за алфавітом А-Я">
+                                <i class="fa-solid fa-sort-alpha-down"></i> А-Я
+                            </button>
+                            <button id="sort-desc-btn" class="btn btn-outline btn-sm btn-icon" title="Сортувати за алфавітом Я-А">
+                                <i class="fa-solid fa-sort-alpha-up"></i> Я-А
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Subjects List -->
+                    <div class="subjects-list-wrapper">
+                        <ul id="subjects-list" class="interactive-list">
+                            <!-- JS will inject items here -->
+                        </ul>
+                        <!-- Empty State -->
+                        <div id="subjects-empty-state" class="empty-state hidden">
+                            <i class="fa-solid fa-folder-open empty-icon"></i>
+                            <p>Предметів не знайдено</p>
+                            <span class="empty-subtext">Спробуйте додати новий або змінити пошуковий запит</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 3: Academic Grades (Результати навчання) -->
+            <section class="dashboard-col grades-col">
+                <div class="card grades-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-award"></i> Результати навчання</h3>
+                        <div class="card-header-badge" id="grades-badge-count">0</div>
+                    </div>
+
+                    <!-- Add Grade Form -->
+                    <form id="add-grade-form" class="add-item-form">
+                        <div class="form-inputs-inline">
+                            <div class="form-group flex-2">
+                                <input type="text" id="grade-subject-input" class="form-control" placeholder="Назва дисципліни..." required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <input type="number" id="grade-score-input" class="form-control" placeholder="Бал (0-100)" min="0" max="100" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary btn-icon-only" title="Додати оцінку">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Grades Search / Filter -->
+                    <div class="list-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="search-grade-input" class="form-control search-input" placeholder="Пошук оцінок...">
+                        </div>
+                    </div>
+
+                    <!-- Grades List -->
+                    <div class="grades-list-wrapper">
+                        <ul id="grades-list" class="interactive-list grades-list">
+                            <!-- JS will inject items here -->
+                        </ul>
+                        <!-- Empty State -->
+                        <div id="grades-empty-state" class="empty-state hidden">
+                            <i class="fa-solid fa-graduation-cap empty-icon"></i>
+                            <p>Оцінок ще немає</p>
+                            <span class="empty-subtext">Додайте свої перші оцінки за дисципліни вище</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-info">
+                <p>&copy; 2026 Олександр Сочка. Всі права збережено.</p>
+                <p class="footer-school">Природничо-гуманітарний фаховий коледж ДВНЗ «УжНУ» | ПР №9</p>
+            </div>
+            <div class="footer-reset">
+                <button id="reset-app-btn" class="btn btn-ghost btn-xs text-danger" title="Скинути всі дані програми до початкових">
+                    <i class="fa-solid fa-rotate-left"></i> Скинути дані
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="toast hidden">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toast-message" class="toast-message">Повідомлення</span>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
